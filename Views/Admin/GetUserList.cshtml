@@ -1,0 +1,66 @@
+﻿@model List<NotesManagementSystem.Models.Note>
+
+<table class="table admin-table">
+
+    <thead>
+        <tr>
+            <th>S.No</th>
+            @* <th>Description</th> *@
+            <th>User Email</th>
+            @* <th>Date</th> *@
+            @* <th width="150">Action</th> *@
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @if (Model != null && Model.Count > 0)
+        {
+            int count = 1;
+
+            foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>@count</td>
+
+                    @* <td>@item.Description</td> *@
+
+                    <td>@item.UserId</td>
+
+                    @* <td>@item.CreatedAt.ToString("dd-MMM-yyyy")</td> *@
+
+                    @* <td>
+
+                        <div class="action-box">
+
+                            <button class="action-btn edit adminEdit" data-id="@item.Id">
+                                ✏ Edit
+                            </button>
+
+                            <button class="action-btn delete adminDelete" data-id="@item.Id">
+                                🗑 Delete
+                            </button>
+
+                        </div>
+
+
+                    </td> *@
+
+                </tr>
+
+                count++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="5" class="text-center text-muted">
+                    No Records Found
+                </td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>

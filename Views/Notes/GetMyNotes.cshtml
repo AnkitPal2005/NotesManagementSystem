@@ -1,0 +1,302 @@
+﻿@* @model List<NotesManagementSystem.Models.Note>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>S.no</th>
+            <th>Description</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @if (Model != null && Model.Count > 0)
+        {
+            int count = 1;
+
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@count</td>
+                    <td>@item.Description</td>
+                    <td>@item.CreatedAt.ToString("dd-MMM-yyyy")</td>
+                    <td>
+                        @if(User.IsInRole("Admin")){
+                        <button class="btn btn-sm btn-warning btnEdit"
+                                data-id="@item.Id">
+                            Edit
+                        </button>
+
+                        <button class="btn btn-sm btn-danger btnDelete"
+                                data-id="@item.Id">
+                            Delete
+                        </button>
+                        }
+                        else
+                        {
+                            <span class="text-muted">View Only</span>
+                        }
+                    </td>
+                </tr>
+
+                count++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4" class="text-center">
+                    No Notes Found
+                </td>
+            </tr>
+        }
+
+    </tbody>
+</table>
+
+<script>
+
+    // EDIT CLICK
+     $(document).on("click", ".btnEdit", function () {
+
+        alert("Edit button clicked");
+
+        var id = $(this).data("id");
+
+        $("#modalTitle").text("Edit Note");
+
+        $("#modalBody").load("/Notes/GetNote?id=" + id, function () {
+
+            $("#noteModal").modal("show");
+        });
+
+    });
+
+    // DELETE CLICK
+     $(document).on("click", ".btnDelete", function () {
+          // alert("DELETE CLICKED");
+        if (!confirm("Are you sure?"))
+            return;
+
+        var id = $(this).data("id");
+
+        $.post("/Notes/DeleteNote",{id:id}, function (res) {
+
+            if (res) {
+
+                $("#notesContainer").load("/Notes/GetMyNotes");
+
+            } else {
+
+                alert("Delete Failed");
+            }
+
+        });
+
+    });
+
+</script> *@
+@model List<NotesManagementSystem.Models.Note>
+
+<style>
+
+    .notes-table {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0px 8px 25px rgba(0,0,0,0.08);
+    }
+
+        .notes-table thead {
+            background: #8b2c5f;
+            color: white;
+            font-size: 13px;
+        }
+
+        .notes-table th {
+            padding: 12px;
+            border: none;
+        }
+
+        .notes-table td {
+            padding: 12px;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        .notes-table tbody tr:hover {
+            background: #fff3f8;
+            transition: 0.2s;
+        }
+
+    /* ACTION BUTTONS */
+    .action-box {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+    }
+
+    .action-btn {
+        border: none;
+        padding: 6px 12px;
+        font-size: 12px;
+        border-radius: 20px;
+        cursor: pointer;
+        min-width: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+    }
+
+    .btnEdit {
+        background: #ffb703;
+        border: none;
+        color: black;
+        padding: 5px 10px;
+        border-radius: 6px;
+        font-size: 12px;
+        cursor: pointer;
+    }
+
+    .btnDelete {
+        background: #e63946;
+        border: none;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 6px;
+        font-size: 12px;
+        cursor: pointer;
+    }
+
+    .view-only {
+        font-size: 12px;
+        color: gray;
+        font-style: italic;
+    }
+
+</style>
+
+
+<table class="table notes-table">
+
+    <thead>
+        <tr>
+            <th>S.No</th>
+            <th>Description</th>
+            <th>Date</th>
+            <th width="150">Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @if (Model != null && Model.Count > 0)
+        {
+            int count = 1;
+
+            foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>@count</td>
+
+                    <td>@item.Description</td>
+
+                    <td>@item.CreatedAt.ToString("dd-MMM-yyyy")</td>
+
+                    <td>
+
+                        @* @if (User.IsInRole("Admin"))
+                        { *@
+                        <div class="action-box">
+                            <button class="edit-btn btnEdit"
+                                    data-id="@item.Id">
+                                ✏ Edit
+                            </button>
+
+                            <button class="delete-btn btnDelete"
+                                    data-id="@item.Id">
+                                🗑 Delete
+                            </button>
+                        </div>
+                        <!--}-->
+                        @* else
+                        {
+                            <span class="view-only">View Only</span>
+                        } *@
+
+                    </td>
+
+                </tr>
+
+                count++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4" class="text-center text-muted">
+                    No Notes Found
+                </td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+
+
+<script>
+
+    // ======================
+    // EDIT NOTE
+    // ======================
+    $(document).off("click", ".btnEdit");
+    $(document).on("click", ".btnEdit", function () {
+
+        var id = $(this).data("id");
+
+        $("#modalTitle").text("Edit Note");
+
+        $("#modalBody").load("/Notes/GetNote?id=" + id, function () {
+
+            $("#noteModal").modal("show");
+
+        });
+
+    });
+
+
+    // ======================
+    // DELETE NOTE
+    // ======================
+    $(document).off("click",".btnDelete");
+    $(document).on("click", ".btnDelete", function () {
+
+        if (!confirm("Are you sure you want to delete this note?"))
+            return;
+
+        var id = $(this).data("id");
+
+        $.post("/Notes/DeleteNote", { id: id }, function (res) {
+
+            if (res.success === true) {
+
+
+               $("#notesContainer").load("/Admin/GetAllUsersNotes");
+                $("#adminResult").load("/Admin/GetAllUsersNotes");
+                
+
+            } else {
+
+                alert("Delete Failed");
+
+            }
+
+        });
+
+    });
+
+</script>

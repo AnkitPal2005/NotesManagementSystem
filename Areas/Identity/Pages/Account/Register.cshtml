@@ -1,0 +1,256 @@
+﻿@* @page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+            <h2>Create a new account.</h2>
+            <hr />
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                <label asp-for="Input.Email">Email</label>
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
+                <label asp-for="Input.Password">Password</label>
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
+                <label asp-for="Input.ConfirmPassword">Confirm Password</label>
+                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+            </div>
+            <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary">Register</button>
+        </form>
+    </div>
+    <div class="col-md-6 col-md-offset-2">
+        <section>
+            <h3>Use another service to register.</h3>
+            <hr />
+            @{
+                if ((Model.ExternalLogins?.Count ?? 0) == 0)
+                {
+                    <div>
+                        <p>
+                            There are no external authentication services configured. See this <a href="https://go.microsoft.com/fwlink/?LinkID=532715">article
+                            about setting up this ASP.NET application to support logging in via external services</a>.
+                        </p>
+                    </div>
+                }
+                else
+                {
+                    <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
+                        <div>
+                            <p>
+                                @foreach (var provider in Model.ExternalLogins!)
+                                {
+                                    <button type="submit" class="btn btn-primary" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
+                                }
+                            </p>
+                        </div>
+                    </form>
+                }
+            }
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+} *@
+@page
+@model RegisterModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            background: #ffe7cc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .register-container {
+            width: 950px;
+            height: 520px;
+            background: white;
+            border-radius: 18px;
+            display: flex;
+            overflow: hidden;
+            box-shadow: 0px 20px 50px rgba(0,0,0,0.15);
+        }
+
+        /* LEFT IMAGE */
+
+        .register-left {
+            width: 55%;
+            background: #ffe6c9;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+            .register-left img {
+                width: 80%;
+            }
+
+        .left-text {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+            .left-text h3 {
+                color: #8b2c5f;
+                margin-bottom: 5px;
+            }
+
+            .left-text p {
+                color: #666;
+                font-size: 13px;
+            }
+
+        /* RIGHT FORM */
+
+        .register-right {
+            width: 45%;
+            padding: 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .register-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .register-sub {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+            input:focus {
+                outline: none;
+                border-color: #8b2c5f;
+            }
+
+        /* BUTTON */
+
+        .register-btn {
+            background: #8b2c5f;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 7px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+            .register-btn:hover {
+                background: #75244f;
+            }
+
+        /* LOGIN LINK */
+
+        .login-text {
+            font-size: 11px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+            .login-text a {
+                color: #8b2c5f;
+                text-decoration: none;
+            }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <!-- LEFT IMAGE PANEL -->
+
+        <div class="register-left">
+
+            <img src="/images/login-art.png" />
+
+            <div class="left-text">
+                <h3>Join our community today.</h3>
+                <p>Create your free account and start building amazing things</p>
+            </div>
+
+        </div>
+
+        <!-- RIGHT REGISTER FORM -->
+
+        <div class="register-right">
+
+            <div class="register-title">Create your Account</div>
+            <div class="register-sub">Fill details to get started</div>
+
+            <form method="post">
+
+                <input asp-for="Input.Email" placeholder="Email" />
+
+                <input asp-for="Input.Password" type="password" placeholder="Password" />
+
+                <input asp-for="Input.ConfirmPassword" type="password" placeholder="Confirm Password" />
+
+                <button type="submit" class="register-btn">
+                    Create Account
+                </button>
+
+            </form>
+
+            <div class="login-text">
+                Already have account?
+                <a asp-page="./Login">Login</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

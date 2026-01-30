@@ -1,0 +1,428 @@
+﻿@*  @page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Log in";
+}
+
+<h1>@ViewData["Title"]</h1>
+<div class="row">
+    <div class="col-md-4">
+        <section>
+            <form id="account" method="post">
+                <h2>Use a local account to log in.</h2>
+                <hr />
+                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                    <label asp-for="Input.Email" class="form-label">Email</label>
+                    <span asp-validation-for="Input.Email" class="text-danger"></span>
+                </div>
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="password" />
+                    <label asp-for="Input.Password" class="form-label">Password</label>
+                    <span asp-validation-for="Input.Password" class="text-danger"></span>
+                </div>
+                <div class="checkbox mb-3">
+                    <label asp-for="Input.RememberMe" class="form-label">
+                        <input class="form-check-input" asp-for="Input.RememberMe" />
+                        @Html.DisplayNameFor(m => m.Input.RememberMe)
+                    </label>
+                </div>
+                <div>
+                    <button id="login-submit" type="submit" class="w-100 btn btn-lg btn-primary">Log in</button>
+                </div>
+                <div>
+                    <p>
+                        <a id="forgot-password" asp-page="./ForgotPassword">Forgot your password?</a>
+                    </p>
+                    <p>
+                        <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Register as a new user</a>
+                    </p>
+                    <p>
+                        <a id="resend-confirmation" asp-page="./ResendEmailConfirmation">Resend email confirmation</a>
+                    </p>
+                </div>
+            </form>
+        </section>
+    </div>
+    <div class="col-md-6 col-md-offset-2">
+        <section>
+            <h3>Use another service to log in.</h3>
+            <hr />
+            @{
+                if ((Model.ExternalLogins?.Count ?? 0) == 0)
+                {
+                    <div>
+                        <p>
+                            There are no external authentication services configured. See this <a href="https://go.microsoft.com/fwlink/?LinkID=532715">article
+                            about setting up this ASP.NET application to support logging in via external services</a>.
+                        </p>
+                    </div>
+                }
+                else
+                {
+                    <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
+                        <div>
+                            <p>
+                                @foreach (var provider in Model.ExternalLogins!)
+                                {
+                                    <button type="submit" class="btn btn-primary" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
+                                }
+                            </p>
+                        </div>
+                    </form>
+                }
+            }
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}  *@
+@page
+@model LoginModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            background: #ffe7cc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-container {
+            width: 950px;
+            height: 520px;
+            background: white;
+            border-radius: 18px;
+            display: flex;
+            overflow: hidden;
+            box-shadow: 0px 20px 50px rgba(0,0,0,0.15);
+        }
+
+        /* LEFT IMAGE SECTION */
+
+        .login-left {
+            width: 55%;
+            background: #ffe6c9;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+            .login-left img {
+                width: 80%;
+            }
+
+        .left-text {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+            .left-text h3 {
+                color: #8b2c5f;
+                margin-bottom: 5px;
+            }
+
+            .left-text p {
+                color: #666;
+                font-size: 13px;
+            }
+
+        /* RIGHT FORM SECTION */
+
+        .login-right {
+            width: 45%;
+            padding: 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            margin-left:50px
+        }
+
+        .login-sub {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 20px;
+            margin-left:45px;
+        }
+
+        .google-btn {
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 10px 0 15px;
+            font-size: 11px;
+            color: #999;
+        }
+
+            .divider::before,
+            .divider::after {
+                content: "";
+                flex: 1;
+                height: 1px;
+                background: #e3e3e3;
+            }
+
+            .divider span {
+                margin: 0 8px;
+            }
+
+
+        /* INPUTS */
+
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin-bottom: 12px;
+            font-size: 13px;
+            background: #f8fbff;
+        }
+
+            input:focus {
+                outline: none;
+                border-color: #8b2c5f;
+                background: white;
+                box-shadow: 0px 0px 0px 2px rgba(139,44,95,0.08);
+            }
+
+
+        /* OPTIONS */
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+            .options label {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                cursor: pointer;
+            }
+
+
+        /* LOGIN BUTTON */
+
+        .login-btn {
+            width: 100%;
+            background: #8b2c5f;
+            color: white;
+            border: none;
+            padding: 11px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+            .login-btn:hover {
+                background: #75244f;
+                transform: translateY(-1px);
+            }
+
+        .login-right {
+            width: 45%;
+            padding: 55px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+
+
+        /* REGISTER */
+
+        .register-text {
+            font-size: 11px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+            .register-text a {
+                color: #8b2c5f;
+                text-decoration: none;
+            }
+            
+        /* CUSTOM CHECKBOX */
+
+        .remember-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            margin-bottom: 15px;
+        }
+
+        .custom-check {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+            .custom-check input {
+                display: none;
+            }
+
+        .checkmark {
+            width: 16px;
+            height: 16px;
+            border: 2px solid #8b2c5f;
+            border-radius: 4px;
+            margin-right: 6px;
+            position: relative;
+        }
+
+        .custom-check input:checked + .checkmark::after {
+            content: "✓";
+            position: absolute;
+            left: 2px;
+            top: -2px;
+            font-size: 13px;
+            color: #8b2c5f;
+        }
+
+        .check-text {
+            color: #333;
+        }
+
+        .remember-box a {
+            text-decoration: none;
+            color: #8b2c5f;
+        }
+
+        .google-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 12px 0 18px;
+        }
+
+        .google-img {
+            width: 150px; /* was too big */
+            height: auto;
+            opacity: 0.95;
+            filter: drop-shadow(0px 4px 8px rgba(0,0,0,0.12));
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <!-- LEFT IMAGE PANEL -->
+
+        <div class="login-left">
+
+            <img src="/images/login-art.png" />
+
+            <div class="left-text">
+                <h3>Turn your ideas into reality.</h3>
+                <p>Start for free and get attractive offers from the community</p>
+            </div>
+
+        </div>
+
+        <!-- RIGHT LOGIN PANEL -->
+
+        <div class="login-right">
+
+            <div class="login-title">Login to your Account</div>
+            <div class="login-sub">See what is going on with your business</div>
+
+            @* <div class="google-box">
+                <img src="/images/login-art.png" class="google-img" />
+            </div> *@
+
+
+            <div class="divider">
+                <span>or Sign in with Email</span>
+            </div>
+
+            <form method="post">
+
+                <input asp-for="Input.Email" placeholder="Email" />
+
+                <input asp-for="Input.Password" type="password" placeholder="Password" />
+
+                <div class="remember-box">
+
+                    <label class="custom-check">
+
+                        <input type="checkbox" asp-for="Input.RememberMe">
+
+                        <span class="checkmark"></span>
+
+                        <span class="check-text">Remember me</span>
+
+                    </label>
+
+                    <a asp-page="./ForgotPassword">Forgot Password?</a>
+
+                </div>
+
+
+                <button class="login-btn" type="submit">
+                    Login
+                </button>
+
+            </form>
+
+            <div class="register-text">
+                Not Registered Yet?
+                <a asp-page="./Register">Create an account</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

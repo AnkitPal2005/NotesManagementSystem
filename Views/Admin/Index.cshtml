@@ -1,0 +1,256 @@
+﻿@* @{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h3>Admin Dashboard</h3>
+
+<div class="row mb-3">
+
+    <div class="col-md-4">
+        <div class="card p-3 shadow">
+            <h5>Total Users</h5>
+            <h2 id="userCount">0</h2>
+        </div>
+    </div>
+
+</div>
+<div class="modal fade" id="noteModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle"></h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body" id="modalBody">
+            </div>
+
+        </div>
+    </div>
+</div>
+<button class="btn btn-primary mb-3" id="btnAllUsers">
+    All Users
+</button>
+
+<div id="adminResult">
+</div>
+
+@section Scripts {
+
+    <script>
+
+        $(document).ready(function () {
+
+            loadUserCount();
+
+            function loadUserCount() {
+
+                $.get("/Admin/GetUsersCount", function (res) {
+
+                    $("#userCount").text(res);
+
+                });
+
+            }
+
+            $("#btnAllUsers").click(function () {
+
+                $("#adminResult").load("/Admin/GetAllUsersNotes");
+
+            });
+
+        });
+
+    </script>
+
+} *@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<style>
+
+    .admin-wrapper {
+        max-width: 1100px;
+        margin: auto;
+        padding: 20px;
+    }
+
+    .dashboard-card {
+        background: white;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0px 15px 40px rgba(0,0,0,0.12);
+        margin-bottom: 20px;
+       
+    }
+
+    .dashboard-title {
+        font-size: 22px;
+        font-weight: 600;
+        color: #8b2c5f;
+        margin-bottom: 15px;
+    }
+
+    /* COUNT CARD */
+
+    .count-card {
+        background: linear-gradient(135deg, #8b2c5f, #b33f77);
+        border-radius: 14px;
+        padding: 20px;
+        color: white;
+        box-shadow: 0px 10px 30px rgba(139,44,95,0.4);
+    }
+
+        .count-card h5 {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .count-card h2 {
+            font-size: 32px;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+    /* BUTTON */
+
+    .admin-btn {
+        background: #8b2c5f;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+        .admin-btn:hover {
+            background: #75244f;
+        }
+
+</style>
+
+
+<div class="admin-wrapper">
+
+    <!-- HEADER -->
+
+    <div class="dashboard-title">
+        Admin Dashboard
+    </div>
+
+    <!-- COUNT CARD -->
+
+    <div class="row mb-3">
+
+        <div class="col-md-4">
+
+            <div class="count-card">
+
+                <h5>Total Users</h5>
+
+                <h2 id="userCount">0</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ACTION BUTTON -->
+
+    @* <button class="admin-btn mb-3" id="btnAllUsers">
+        👥 View All Users Notes
+    </button>
+    <button class="admin-btn mb-3" id="btnUserList">
+        👤 User List
+    </button>
+    *@
+    <button class="admin-btn mb-3" id="AdminNote">➕ Add Note</button> 
+
+
+    <!-- RESULT TABLE -->
+
+    <div class="dashboard-card">
+
+        <div id="adminResult">
+            <!-- Partial View Load -->
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MODAL -->
+
+<div class="modal fade" id="noteModal">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius:12px">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle"></h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body" id="modalBody"></div>
+
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        $(document).ready(function () {
+
+            loadUserCount();
+
+            // LOAD USER COUNT
+            function loadUserCount() {
+
+                $.get("/Admin/GetUsersCount", function (res) {
+
+                    $("#userCount").text(res);
+
+                });
+
+            }
+
+            // LOAD ALL USERS NOTES
+            $("#btnAllUsers").click(function () {
+
+                $("#adminResult").load("/Admin/GetAllUsersNotes");
+
+            });
+
+            // USER LIST
+            $("#btnUserList").click(function () {
+
+                $("#adminResult").load("/Admin/GetUserList");
+
+            });
+
+            // ADMIN ADD NOTE
+            $("#AdminNote").click(function () {
+
+                $("#modalTitle").text("Add Note");
+
+                $("#modalBody").load("/Notes/AddNote", function () {
+
+                    $("#noteModal").modal("show");
+
+                });
+
+            });
+
+        });
+
+    </script>
+
+}
+

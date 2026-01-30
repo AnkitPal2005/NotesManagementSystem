@@ -1,0 +1,158 @@
+﻿@* @model NotesManagementSystem.Models.Note
+
+<form id="editNoteForm">
+
+    <!-- Hidden Id (MOST IMPORTANT) -->
+    <input type="hidden" name="Id" value="@Model.Id" />
+
+    <div class="mb-3">
+        <label>Description</label>
+
+        <textarea class="form-control"
+                  name="Description"
+                  required>@Model.Description</textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Update
+    </button>
+
+</form>
+
+<script>
+
+    $("#editNoteForm").submit(function (e) {
+
+        e.preventDefault();
+
+        $.ajax({
+
+            url: "/Notes/UpdateNote",
+            type: "POST",
+            data: $(this).serialize(),
+
+            success: function (res) {
+
+                if (res) {
+
+                    $("#noteModal").modal("hide");
+
+                    $("#adminResult").load("/Admin/GetAllUsersNotes");
+
+                }
+                else {
+
+                    alert("Update Failed");
+                }
+
+            }
+
+        });
+
+    });
+
+</script> *@
+@model NotesManagementSystem.Models.Note
+
+<style>
+
+    .edit-form label {
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 5px;
+        color: #555;
+    }
+
+    .edit-form textarea {
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        padding: 10px;
+        font-size: 13px;
+        resize: none;
+    }
+
+        .edit-form textarea:focus {
+            outline: none;
+            border-color: #8b2c5f;
+            box-shadow: 0px 0px 5px rgba(139,44,95,0.2);
+        }
+
+    .update-btn {
+        background: #8b2c5f;
+        color: white;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+        .update-btn:hover {
+            background: #75244f;
+        }
+
+</style>
+
+
+<form id="editNoteForm" class="edit-form">
+
+    <!-- Hidden Id -->
+    <input type="hidden" name="Id" value="@Model.Id" />
+
+    <div class="mb-3">
+
+        <label>Description</label>
+
+        <textarea class="form-control"
+                  name="Description"
+                  rows="4"
+                  required>@Model.Description</textarea>
+
+    </div>
+
+    <div class="text-end">
+
+        <button type="submit" class="update-btn">
+            🔄 Update Note
+        </button>
+
+    </div>
+
+</form>
+
+
+<script>
+
+    $("#editNoteForm").submit(function (e) {
+
+        e.preventDefault();
+
+        $.ajax({
+
+            url: "/Notes/UpdateNote",
+            type: "POST",
+            data: $(this).serialize(),
+
+            success: function (res) {
+
+                if (res) {
+
+                    $("#noteModal").modal("hide");
+
+                    $("#adminResult").load("/Admin/GetAllUsersNotes");
+
+                      $("#notesContainer").load("/Admin/GetAllUsersNotes");
+                }
+                else {
+
+                    alert("Update Failed");
+
+                }
+
+            }
+
+        });
+
+    });
+
+</script>

@@ -1,0 +1,149 @@
+﻿@* @model NotesManagementSystem.Models.Note
+
+<form id="addNoteForm">
+
+    <div class="mb-3">
+        <label>Description</label>
+
+        <textarea class="form-control"
+                  name="Description"
+                  required></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Save
+    </button>
+
+</form>
+
+<script>
+
+    $("#addNoteForm").submit(function (e) {
+
+        e.preventDefault();
+
+        $.ajax({
+            url: "/Notes/AddNote",
+            type: "POST",
+            data: $(this).serialize(),
+
+            success: function (res) {
+
+                if (res) {
+
+                    $("#noteModal").modal("hide");
+
+                    $("#notesContainer").load("/Notes/GetMyNotes");
+                }
+                else {
+                    alert("Save Failed");
+                }
+            }
+
+        });
+
+    });
+
+</script> *@
+@model NotesManagementSystem.Models.Note
+
+<style>
+
+    .note-form label {
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 5px;
+        color: #555;
+    }
+
+    .note-form textarea {
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        padding: 10px;
+        font-size: 13px;
+        resize: none;
+    }
+
+        .note-form textarea:focus {
+            outline: none;
+            border-color: #8b2c5f;
+            box-shadow: 0px 0px 5px rgba(139,44,95,0.2);
+        }
+
+    .note-btn {
+        background: #8b2c5f;
+        color: white;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+        .note-btn:hover {
+            background: #75244f;
+        }
+
+</style>
+
+
+<form id="addNoteForm" class="note-form">
+
+    <div class="mb-3">
+
+        <label>Description</label>
+
+        <textarea class="form-control"
+                  name="Description"
+                  rows="4"
+                  placeholder="Write your note here..."
+                  required></textarea>
+
+    </div>
+
+    <div class="text-end">
+
+        <button type="submit" class="note-btn">
+            💾 Save Note
+        </button>
+
+    </div>
+
+</form>
+
+
+<script>
+
+    $("#addNoteForm").submit(function (e) {
+
+        e.preventDefault();
+
+        $.ajax({
+
+            url: "/Notes/AddNote",
+            type: "POST",
+            data: $(this).serialize(),
+
+            success: function (res) {
+
+                if (res) {
+
+                    $("#noteModal").modal("hide");
+                    // $("#adminResult").load("/Admin/GetAllUsersNotes");
+
+                    $("#notesContainer").load("/Admin/GetAllUsersNotes");
+
+                }
+                else {
+
+                    alert("Save Failed");
+
+                }
+
+            }
+
+        });
+
+    });
+
+</script>
